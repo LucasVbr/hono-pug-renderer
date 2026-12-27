@@ -1,26 +1,16 @@
-import type { BuildConfig } from 'bun'
-import dts from 'bun-plugin-dts'
+import {rm} from 'node:fs/promises';
+import type {BuildConfig} from 'bun';
 
-const defaultBuildConfig: BuildConfig = {
+const config: BuildConfig = {
   entrypoints: ['./src/index.ts'],
   outdir: './dist',
-  external: [
-    'hono',
-    'pug',
-    'path',
-  ]
-}
+  target: 'node',
+  external: ['hono', 'pug'],
+};
+
+await rm('./dist', {recursive: true, force: true});
 
 await Promise.all([
-  Bun.build({
-    ...defaultBuildConfig,
-    plugins: [dts()],
-    format: 'esm',
-    naming: "[dir]/[name].js",
-  }),
-  Bun.build({
-    ...defaultBuildConfig,
-    format: 'cjs',
-    naming: "[dir]/[name].cjs",
-  })
-])
+  Bun.build({...config, format: 'esm', naming: '[name].js'}),
+  Bun.build({...config, format: 'cjs', naming: '[name].cjs'}),
+]);

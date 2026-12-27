@@ -1,23 +1,32 @@
 name: Release
 
+# Create a release on GitHub (tag v1.2.3) to publish that version to npm.
+# npm trusts this file by its name: update npmjs.com if you rename it.
 on:
-  workflow_dispatch:
-  push:
-    tags:
-      - 'v*'
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
 
 jobs:
-  release:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v6
         with:
-          fetch-depth: 0
+          node-version: 24
+          registry-url: https://registry.npmjs.org
 
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 16.x
-
-      - run: npx changelogithub
+      - name: Check that the tag matches package.json
         env:
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+          TAG: ${{ github.event.release.tag_name }}
+        run: test "$TAG" = "v$(node -p "require('./package.json').version")"
+
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+      - run: npm publish

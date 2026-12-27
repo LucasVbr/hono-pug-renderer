@@ -1,18 +1,22 @@
 {
   "name": "hono-pug-renderer",
   "type": "module",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "description": "Pug renderer middleware for Hono",
   "exports": {
-    "types": "./dist/index.d.ts",
-    "import": "./dist/index.js",
-    "require": "./dist/index.cjs"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
   },
   "scripts": {
-    "build": "bun run build.ts",
+    "build": "bun run build.ts && tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "test": "bun test",
     "prepublishOnly": "bun run build"
   },
   "files": [
@@ -33,16 +37,16 @@
   "bugs": "https://github.com/LucasVbr/hono-pug-renderer/issues",
   "author": "Lucàs Vabre <contact@lucasvbr.dev>",
   "dependencies": {
-    "hono": "^4.7.8",
     "pug": "^3.0.3"
   },
   "devDependencies": {
-    "@types/bun": "latest",
+    "@types/bun": "^1.2.12",
     "@types/pug": "^2.0.10",
+    "hono": "^4.7.8",
     "prettier": "^3.5.3",
-    "bun-plugin-dts": "latest"
+    "typescript": "^5.8.3"
   },
   "peerDependencies": {
-    "typescript": "^5.8.3"
+    "hono": "^4.7.8"
   }
 }
