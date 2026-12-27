@@ -5,10 +5,12 @@ on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -20,19 +22,50 @@ jobs:
       fail-fast: false
 
     steps:
-      - id: checkout
-        name: Checkout
-        uses: actions/checkout@v3
-      - id: setup-bun
-        name: Setup Bun
-        uses: oven-sh/setup-bun@v1
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v6
         with:
-          bun-version: latest
-      - id: install-deps
-        name: Install dependencies
+          node-version: 24
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+      - run: bun run build
+
+      - name: Try the package in Node, as a user would install it
         run: |
-          bun install
-      - id: test
-        name: Run test
-        run: |
-          bun test
+          npm pack --ignore-scripts
+          package="$PWD/$(ls hono-pug-renderer-*.tgz)"
+          views="$PWD/test/views"
+          cd "$(mktemp -d)"
+          npm init -y > /dev/null
+          npm install "$package" hono typescript@5 @types/node
+
+          cat > esm.mjs <<'JS'
+          import {Hono} from 'hono';
+          import {pugRenderer} from 'hono-pug-renderer';
+          const app = new Hono();
+          app.use(pugRenderer(process.argv[2]));
+          app.get('/', (c) => c.render('index', {title: 'esm'}));
+          if (!(await (await app.request('/')).text()).includes('esm')) process.exit(1);
+          JS
+          node esm.mjs "$views"
+
+          cat > cjs.cjs <<'JS'
+          const {Hono} = require('hono');
+          const {pugRenderer} = require('hono-pug-renderer');
+          const app = new Hono();
+          app.use(pugRenderer(process.argv[2]));
+          app.get('/', (c) => c.render('index', {title: 'cjs'}));
+          app.request('/').then((r) => r.text()).then((t) => process.exit(t.includes('cjs') ? 0 : 1));
+          JS
+          node cjs.cjs "$views"
+
+          cat > types.ts <<'TS'
+          import {Hono} from 'hono';
+          import {pugRenderer} from 'hono-pug-renderer';
+          const app = new Hono();
+          app.use(pugRenderer('views', {cache: true}));
+          app.get('/', (c) => c.render('index', {title: 'types'}));
+          TS
+          npx tsc --noEmit --strict --skipLibCheck --module esnext --moduleResolution bundler --target es2022 types.ts

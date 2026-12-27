@@ -39,11 +39,11 @@ bun add hono-pug-renderer
 ```javascript
 import {Hono} from 'hono';
 import {pugRenderer} from 'hono-pug-renderer';
-import path from 'path';
+import path from 'node:path';
 
 const app = new Hono();
 
-app.use('*', pugRenderer(path.join(__dirname, 'views')));
+app.use('*', pugRenderer(path.join(import.meta.dirname, 'views')));
 
 app.get('/', (c) => {
   return c.render('index');
@@ -52,9 +52,9 @@ app.get('/', (c) => {
 export default app;
 ```
 
-## Options
+## Variables
 
-You can pass options to the `pugRenderer` function to customize its behavior.
+Pass variables to the template with the second argument of `c.render()`:
 
 ```javascript
 app.get('/', (c) => {
@@ -64,6 +64,17 @@ app.get('/', (c) => {
   });
 });
 ```
+
+## Options
+
+```javascript
+app.use('*', pugRenderer('./views', {cache: true}));
+```
+
+| Option    | Default                                      | Description                                                       |
+|-----------|----------------------------------------------|-------------------------------------------------------------------|
+| `cache`   | `true` when `NODE_ENV` is `production`       | Keep compiled templates in memory                                 |
+| `basedir` | the views directory                          | Root of absolute includes, such as `include /partials/header`     |
 
 # Author
 
