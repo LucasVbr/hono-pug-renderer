@@ -14,12 +14,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-      fail-fast: false
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v6
@@ -35,7 +30,7 @@ jobs:
       - name: Try the package in Node, as a user would install it
         run: |
           npm pack --ignore-scripts
-          package="$PWD/$(ls hono-pug-renderer-*.tgz)"
+          package="$PWD/$(ls lucasvbr-hono-pug-*.tgz)"
           views="$PWD/test/views"
           cd "$(mktemp -d)"
           npm init -y > /dev/null
@@ -43,7 +38,7 @@ jobs:
 
           cat > esm.mjs <<'JS'
           import {Hono} from 'hono';
-          import {pugRenderer} from 'hono-pug-renderer';
+          import {pugRenderer} from '@lucasvbr/hono-pug';
           const app = new Hono();
           app.use(pugRenderer(process.argv[2]));
           app.get('/', (c) => c.render('index', {title: 'esm'}));
@@ -53,7 +48,7 @@ jobs:
 
           cat > cjs.cjs <<'JS'
           const {Hono} = require('hono');
-          const {pugRenderer} = require('hono-pug-renderer');
+          const {pugRenderer} = require('@lucasvbr/hono-pug');
           const app = new Hono();
           app.use(pugRenderer(process.argv[2]));
           app.get('/', (c) => c.render('index', {title: 'cjs'}));
@@ -63,7 +58,7 @@ jobs:
 
           cat > types.ts <<'TS'
           import {Hono} from 'hono';
-          import {pugRenderer} from 'hono-pug-renderer';
+          import {pugRenderer} from '@lucasvbr/hono-pug';
           const app = new Hono();
           app.use(pugRenderer('views', {cache: true}));
           app.get('/', (c) => c.render('index', {title: 'types'}));

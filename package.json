@@ -1,7 +1,7 @@
 {
-  "name": "hono-pug-renderer",
+  "name": "@lucasvbr/hono-pug",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -29,12 +29,12 @@
     "middleware"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/LucasVbr/hono-pug-renderer#readme",
+  "homepage": "https://github.com/LucasVbr/hono-pug#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LucasVbr/hono-pug-renderer.git"
+    "url": "git+https://github.com/LucasVbr/hono-pug.git"
   },
-  "bugs": "https://github.com/LucasVbr/hono-pug-renderer/issues",
+  "bugs": "https://github.com/LucasVbr/hono-pug/issues",
   "author": "Lucàs Vabre <contact@lucasvbr.dev>",
   "dependencies": {
     "pug": "^3.0.3"
@@ -48,5 +48,8 @@
   },
   "peerDependencies": {
     "hono": "^4.7.8"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
