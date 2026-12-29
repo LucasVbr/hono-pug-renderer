@@ -91,12 +91,12 @@ The repository follows git-flow:
 - A release goes through a `release/<version>` branch cut from `develop`, merged into `main`, then back into `develop`.
 - An urgent fix goes through a `hotfix/<name>` branch cut from `main`, merged into `main`, then into `develop`.
 
-To publish a version:
+Versions and publishing are handled by [Changesets](https://github.com/changesets/changesets):
 
-1. On the release branch, set `version` in `package.json`.
-2. Merge the branch into `main`.
-3. Create a GitHub release from `main`, with the tag `v<version>`: it publishes the package to npm.
-4. Merge `main` back into `develop`.
+1. In your feature PR, run `bun run changeset` to describe the change and pick the version bump.
+2. When a release is merged into `main`, a bot opens a "Version packages" PR against `main`.
+3. GitHub does not run the CI on PRs opened by the bot: close and reopen that PR to trigger it.
+4. Merging the "Version packages" PR publishes the package to npm and creates the GitHub release. Then merge `main` back into `develop`.
 
 # Author
 
