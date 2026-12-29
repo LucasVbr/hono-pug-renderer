@@ -76,6 +76,28 @@ app.use('*', pugRenderer('./views', {cache: true}));
 | `cache`   | `true` when `NODE_ENV` is `production`       | Keep compiled templates in memory                                 |
 | `basedir` | the views directory                          | Root of absolute includes, such as `include /partials/header`     |
 
+# Development
+
+```bash
+bun install
+bun run typecheck
+bun test
+```
+
+The repository follows git-flow:
+
+- `develop` is the default branch. Work happens on `feature/<name>` branches cut from `develop`, merged back through a PR.
+- `main` only receives releases.
+- A release goes through a `release/<version>` branch cut from `develop`, merged into `main`, then back into `develop`.
+- An urgent fix goes through a `hotfix/<name>` branch cut from `main`, merged into `main`, then into `develop`.
+
+To publish a version:
+
+1. On the release branch, set `version` in `package.json`.
+2. Merge the branch into `main`.
+3. Create a GitHub release from `main`, with the tag `v<version>`: it publishes the package to npm.
+4. Merge `main` back into `develop`.
+
 # Author
 
 [@LucasVbr](https://github.com/LucasVbr)
