@@ -11,25 +11,25 @@ applications.
 To install the middleware, you can use npm or yarn:
 
 ```bash
-npm install hono-pug-renderer
+npm install @lucasvbr/hono-pug
 ```
 
 or
 
 ```bash
-yarn add hono-pug-renderer
+yarn add @lucasvbr/hono-pug
 ```
 
 or
 
 ```bash
-pnpm add hono-pug-renderer
+pnpm add @lucasvbr/hono-pug
 ```
 
 or
 
 ```bash
-bun add hono-pug-renderer
+bun add @lucasvbr/hono-pug
 ```
 
 # Usage
@@ -38,7 +38,7 @@ bun add hono-pug-renderer
 
 ```javascript
 import {Hono} from 'hono';
-import {pugRenderer} from 'hono-pug-renderer';
+import {pugRenderer} from '@lucasvbr/hono-pug';
 import path from 'node:path';
 
 const app = new Hono();
