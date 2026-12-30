@@ -17,7 +17,8 @@
     "build": "bun run build.ts && tsc -p tsconfig.build.json",
     "typecheck": "tsc",
     "test": "bun test",
-    "prepublishOnly": "bun run build"
+    "prepublishOnly": "bun run build",
+    "changeset": "changeset"
   },
   "files": [
     "dist"
@@ -40,6 +41,7 @@
     "pug": "^3.0.3"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "@types/bun": "^1.2.12",
     "@types/pug": "^2.0.10",
     "hono": "^4.7.8",
