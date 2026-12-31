@@ -17,26 +17,39 @@ const app = new Hono();
 
 app.use(ejsRenderer('./views'));
 
-app.get('/', (c) => c.render('index', {title: 'Home', items: ['One', 'Two']}));
+app.get('/', (c) => c.render('layout', {page: 'home', title: 'Home', items: ['One', 'Two']}));
 
 export default app;
 ```
 
 ```html
-<!-- views/index.ejs -->
-<%- include('/partials/header', {title}) %>
+<!-- views/layout.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= title %></title>
+  </head>
+  <body>
+    <%- include(`/pages/${page}`) %>
+  </body>
+</html>
+```
+
+```html
+<!-- views/pages/home.ejs -->
 <ul>
   <% for (const item of items) { %>
     <li><%= item %></li>
   <% } %>
 </ul>
-<%- include('/partials/footer') %>
 ```
 
 - `c.render('users/show')` renders `views/users/show.ejs`.
 - `<%= %>` escapes HTML and `<%- %>` does not: only use `<%- %>` with content you trust.
 - EJS throws an error when a variable is missing. Use `locals.title` instead of `title` for an optional one.
-- EJS has no layouts: share the top and the bottom of your pages with includes, as above.
+- EJS has no layouts: render a layout that includes the page, as above. The included page sees the same variables as the layout.
+
+The [example](example) folder is a complete site built this way: `bun run example`.
 
 A relative folder is resolved from where you start the app. Use `path.join(import.meta.dirname, 'views')` to start it from anywhere.
 
