@@ -49,6 +49,11 @@ describe('render', () => {
     expect(await (await render('include')).text()).toBe('<header>Hi</header>');
   });
 
+  test('renders a template from a subfolder, with includes relative to it', async () => {
+    const res = await render('users/show', {name: 'Ada'});
+    expect(await res.text()).toBe('<p>Ada</p><b>badge</b>');
+  });
+
   test('refuses a template outside the views directory', async () => {
     const res = await render('../outside');
     expect(res.status).toBe(500);
