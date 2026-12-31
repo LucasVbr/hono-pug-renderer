@@ -1,82 +1,65 @@
-# Pug Renderer Middleware for Hono
+# hono-ejs
 
-# Description
-
-This is a middleware for the Hono framework that allows you to render Pug
-templates. It provides a simple way to integrate Pug rendering into your Hono
-applications.
-
-# Installation
-
-To install the middleware, you can use npm or yarn:
+[EJS](https://ejs.co) renderer for [Hono](https://hono.dev): keep your templates in a folder and render them with `c.render()`.
 
 ```bash
-npm install @lucasvbr/hono-pug
+npm install @lucasvbr/hono-ejs
 ```
 
-or
+## Usage
 
-```bash
-yarn add @lucasvbr/hono-pug
-```
-
-or
-
-```bash
-pnpm add @lucasvbr/hono-pug
-```
-
-or
-
-```bash
-bun add @lucasvbr/hono-pug
-```
-
-# Usage
-
-## Basic Example
-
-```javascript
+```js
+// index.js
 import {Hono} from 'hono';
-import {pugRenderer} from '@lucasvbr/hono-pug';
-import path from 'node:path';
+import {ejsRenderer} from '@lucasvbr/hono-ejs';
 
 const app = new Hono();
 
-app.use('*', pugRenderer(path.join(import.meta.dirname, 'views')));
+app.use(ejsRenderer('./views'));
 
-app.get('/', (c) => {
-  return c.render('index');
-});
+app.get('/', (c) => c.render('index', {title: 'Home', items: ['One', 'Two']}));
 
 export default app;
 ```
 
-## Variables
-
-Pass variables to the template with the second argument of `c.render()`:
-
-```javascript
-app.get('/', (c) => {
-  return c.render('index', {
-    title: 'My Page',
-    message: 'Hello, world!'
-  });
-});
+```html
+<!-- views/index.ejs -->
+<%- include('/partials/header', {title}) %>
+<ul>
+  <% for (const item of items) { %>
+    <li><%= item %></li>
+  <% } %>
+</ul>
+<%- include('/partials/footer') %>
 ```
+
+- `c.render('users/show')` renders `views/users/show.ejs`.
+- `<%= %>` escapes HTML and `<%- %>` does not: only use `<%- %>` with content you trust.
+- EJS throws an error when a variable is missing. Use `locals.title` instead of `title` for an optional one.
+- EJS has no layouts: share the top and the bottom of your pages with includes, as above.
+
+A relative folder is resolved from where you start the app. Use `path.join(import.meta.dirname, 'views')` to start it from anywhere.
 
 ## Options
 
-```javascript
-app.use('*', pugRenderer('./views', {cache: true}));
+```js
+app.use(ejsRenderer('./views', {cache: true}));
 ```
 
-| Option    | Default                                      | Description                                                       |
-|-----------|----------------------------------------------|-------------------------------------------------------------------|
-| `cache`   | `true` when `NODE_ENV` is `production`       | Keep compiled templates in memory                                 |
-| `basedir` | the views directory                          | Root of absolute includes, such as `include /partials/header`     |
+| Option | Default | Description |
+|---|---|---|
+| `cache` | `true` when `NODE_ENV` is `production` | Keep compiled templates in memory |
+| `basedir` | the views folder | Root of absolute includes, such as `include('/partials/header')` |
 
-# Development
+## Supported runtimes
+
+It works on Node.js and Bun. It does not work on Cloudflare Workers: templates are read from the disk and compiled at runtime, which Workers do not allow.
+
+## See also
+
+[`@lucasvbr/hono-pug`](https://github.com/LucasVbr/hono-pug) does the same for Pug.
+
+## Development
 
 ```bash
 bun install
@@ -98,11 +81,11 @@ Versions and publishing are handled by [Changesets](https://github.com/changeset
 3. GitHub does not run the CI on PRs opened by the bot: close and reopen that PR to trigger it.
 4. Merging the "Version packages" PR publishes the package to npm and creates the GitHub release. Then merge `main` back into `develop`.
 
-# Author
+## Author
 
 [@LucasVbr](https://github.com/LucasVbr)
 
-# License
+## License
 
 MIT
 

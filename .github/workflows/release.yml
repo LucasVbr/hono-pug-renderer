@@ -55,7 +55,7 @@ jobs:
             fi
             notes="${notes:-Version $version.}
 
-          📦 https://www.npmjs.com/package/@lucasvbr/hono-pug/v/$version"
+          📦 https://www.npmjs.com/package/@lucasvbr/hono-ejs/v/$version"
             git push origin "refs/tags/$tag"
             gh release create "$tag" --title "$tag" --notes "$notes"
           done
