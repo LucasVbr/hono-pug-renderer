@@ -12,12 +12,14 @@ const app = new Hono();
 
 app.use(ejsRenderer(path.join(import.meta.dirname, 'views')));
 
-app.get('/', (c) => c.render('index', {title: 'Fruits', fruits}));
+// EJS has no layouts: every page renders views/layout.ejs, which holds the
+// whole HTML document and includes views/pages/<page>.ejs in its <main>.
+app.get('/', (c) => c.render('layout', {page: 'index', title: 'Fruits', fruits}));
 
 app.get('/fruits/:slug', (c) => {
   const fruit = fruits.find((fruit) => fruit.slug === c.req.param('slug'));
   if (!fruit) return c.notFound();
-  return c.render('fruit', {title: fruit.name, fruit});
+  return c.render('layout', {page: 'fruit', title: fruit.name, fruit});
 });
 
 const server = Bun.serve({
