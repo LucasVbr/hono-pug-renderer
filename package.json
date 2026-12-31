@@ -1,11 +1,11 @@
 {
-  "name": "@lucasvbr/hono-pug",
+  "name": "@lucasvbr/hono-ejs",
   "type": "module",
-  "version": "0.2.0",
+  "version": "0.0.0",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "description": "Pug renderer middleware for Hono",
+  "description": "EJS renderer middleware for Hono",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -17,31 +17,34 @@
     "build": "bun run build.ts && tsc -p tsconfig.build.json",
     "typecheck": "tsc",
     "test": "bun test",
-    "prepublishOnly": "bun run build"
+    "example": "bun run example/index.ts",
+    "prepublishOnly": "bun run build",
+    "changeset": "changeset"
   },
   "files": [
     "dist"
   ],
   "keywords": [
     "hono",
-    "pug",
+    "ejs",
     "renderer",
     "middleware"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/LucasVbr/hono-pug#readme",
+  "homepage": "https://github.com/LucasVbr/hono-ejs#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LucasVbr/hono-pug.git"
+    "url": "git+https://github.com/LucasVbr/hono-ejs.git"
   },
-  "bugs": "https://github.com/LucasVbr/hono-pug/issues",
+  "bugs": "https://github.com/LucasVbr/hono-ejs/issues",
   "author": "Lucàs Vabre <contact@lucasvbr.dev>",
   "dependencies": {
-    "pug": "^3.0.3"
+    "ejs": "^7.0.2"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "@types/bun": "^1.2.12",
-    "@types/pug": "^2.0.10",
+    "@types/ejs": "^3.1.5",
     "hono": "^4.7.8",
     "prettier": "^3.5.3",
     "typescript": "^5.8.3"

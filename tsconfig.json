@@ -9,5 +9,5 @@
     "noUnusedLocals": true,
     "noEmit": true
   },
-  "include": ["src", "test", "build.ts"]
+  "include": ["src", "test", "example", "build.ts"]
 }
