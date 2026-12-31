@@ -1,0 +1,9 @@
+<% layout('/layout') %>
+<h1><%= it.title %></h1>
+<ul>
+  <% for (const fruit of it.fruits) { %>
+    <li>
+      <a href="/fruits/<%= fruit.slug %>"><%= fruit.name %></a>
+    </li>
+  <% } %>
+</ul>
