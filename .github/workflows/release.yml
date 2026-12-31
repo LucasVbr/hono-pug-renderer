@@ -1,0 +1,61 @@
+name: Release
+
+# On every push to main, Changesets opens (or updates) a "Version packages" PR.
+# Merging that PR publishes the package to npm.
+# npm trusts this file by its name: update npmjs.com if you rename it.
+on:
+  push:
+    branches:
+      - main
+
+concurrency: release
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+
+      - uses: changesets/action@v1
+        with:
+          publish: npx changeset publish
+          title: 'Version packages'
+          commit: 'chore: version packages'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # changesets/action@v1 cannot read the output of @changesets/cli v3, so it
+      # never pushes the tag that `changeset publish` creates nor makes a release.
+      # Do it here: a tag on HEAD is the version this run published.
+      - name: Push the tag and create the GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for tag in $(git tag --points-at HEAD); do
+            if gh release view "$tag" > /dev/null 2>&1; then continue; fi
+            version="${tag#v}"
+            notes=""
+            if [ -f CHANGELOG.md ]; then
+              notes=$(awk -v v="$version" '$0 == "## " v { f = 1; next } f && /^## / { exit } f' CHANGELOG.md | sed '/./,$!d')
+            fi
+            notes="${notes:-Version $version.}
+
+          📦 https://www.npmjs.com/package/@lucasvbr/hono-pug/v/$version"
+            git push origin "refs/tags/$tag"
+            gh release create "$tag" --title "$tag" --notes "$notes"
+          done

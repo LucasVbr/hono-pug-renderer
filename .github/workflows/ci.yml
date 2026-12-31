@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+      - run: bun run build
+
+      - name: Try the package in Node, as a user would install it
+        run: |
+          npm pack --ignore-scripts
+          package="$PWD/$(ls lucasvbr-hono-pug-*.tgz)"
+          views="$PWD/test/views"
+          cd "$(mktemp -d)"
+          npm init -y > /dev/null
+          npm install "$package" hono typescript@5 @types/node
+
+          cat > esm.mjs <<'JS'
+          import {Hono} from 'hono';
+          import {pugRenderer} from '@lucasvbr/hono-pug';
+          const app = new Hono();
+          app.use(pugRenderer(process.argv[2]));
+          app.get('/', (c) => c.render('index', {title: 'esm'}));
+          if (!(await (await app.request('/')).text()).includes('esm')) process.exit(1);
+          JS
+          node esm.mjs "$views"
+
+          cat > cjs.cjs <<'JS'
+          const {Hono} = require('hono');
+          const {pugRenderer} = require('@lucasvbr/hono-pug');
+          const app = new Hono();
+          app.use(pugRenderer(process.argv[2]));
+          app.get('/', (c) => c.render('index', {title: 'cjs'}));
+          app.request('/').then((r) => r.text()).then((t) => process.exit(t.includes('cjs') ? 0 : 1));
+          JS
+          node cjs.cjs "$views"
+
+          cat > types.ts <<'TS'
+          import {Hono} from 'hono';
+          import {pugRenderer} from '@lucasvbr/hono-pug';
+          const app = new Hono();
+          app.use(pugRenderer('views', {cache: true}));
+          app.get('/', (c) => c.render('index', {title: 'types'}));
+          TS
+          npx tsc --noEmit --strict --skipLibCheck --module esnext --moduleResolution bundler --target es2022 types.ts
