@@ -5,7 +5,7 @@ const config: BuildConfig = {
   entrypoints: ['./src/index.ts'],
   outdir: './dist',
   target: 'node',
-  external: ['hono', 'pug'],
+  external: ['hono', 'ejs'],
 };
 
 await rm('./dist', {recursive: true, force: true});
