@@ -56,7 +56,17 @@ describe('render', () => {
   });
 
   test('fails when the template does not exist', async () => {
-    expect((await render('missing')).status).toBe(500);
+    const res = await render('missing');
+    expect(res.status).toBe(500);
+    expect(await res.text()).toBe(
+        `Template "missing" not found at ${path.join(views, 'missing.ejs')}`,
+    );
+  });
+
+  test('explains that the template name has no extension', async () => {
+    const res = await render('index.ejs');
+    expect(res.status).toBe(500);
+    expect(await res.text()).toEndWith('leave out the .ejs extension');
   });
 });
 

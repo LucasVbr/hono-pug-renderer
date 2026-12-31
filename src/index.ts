@@ -31,6 +31,18 @@ export interface EjsRendererOptions {
   basedir?: string;
 }
 
+function read(template: string, filename: string): string {
+  try {
+    return readFileSync(filename, 'utf8');
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    const hint = template.endsWith('.ejs') ? ': leave out the .ejs extension' : '';
+    throw new Error(`Template "${template}" not found at ${filename}${hint}`, {
+      cause: error,
+    });
+  }
+}
+
 /**
  * Middleware to render EJS templates with `c.render()`.
  *
@@ -58,7 +70,7 @@ export function ejsRenderer(
 
     // Locals are never passed here: EJS would read them as compiler options.
     // `cache` is for the included templates, which EJS loads by itself.
-    const render = ejs.compile(readFileSync(filename, 'utf8'), {
+    const render = ejs.compile(read(template, filename), {
       filename,
       root: basedir,
       cache: useCache,
