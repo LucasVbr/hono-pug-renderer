@@ -17,6 +17,7 @@
     "build": "bun run build.ts && tsc -p tsconfig.build.json",
     "typecheck": "tsc",
     "test": "bun test",
+    "example": "bun run example/index.ts",
     "prepublishOnly": "bun run build",
     "changeset": "changeset"
   },

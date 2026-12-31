@@ -65,6 +65,7 @@ It works on Node.js and Bun. It does not work on Cloudflare Workers: templates a
 bun install
 bun run typecheck
 bun test
+bun run example   # a small site at http://localhost:3000, from example/
 ```
 
 The repository follows git-flow:
