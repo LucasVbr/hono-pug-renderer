@@ -14,12 +14,11 @@
     }
   },
   "scripts": {
-    "build": "bun run build.ts && tsc -p tsconfig.build.json",
+    "build": "bun run ../../scripts/build.ts",
     "typecheck": "tsc",
     "test": "bun test",
     "example": "bun run example/index.ts",
-    "prepublishOnly": "bun run build",
-    "changeset": "changeset"
+    "prepublishOnly": "bun run build"
   },
   "files": [
     "dist"
@@ -31,23 +30,20 @@
     "middleware"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/LucasVbr/hono-nunjucks#readme",
+  "homepage": "https://github.com/LucasVbr/hono-renderers/tree/main/packages/nunjucks#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LucasVbr/hono-nunjucks.git"
+    "url": "git+https://github.com/LucasVbr/hono-renderers.git",
+    "directory": "packages/nunjucks"
   },
-  "bugs": "https://github.com/LucasVbr/hono-nunjucks/issues",
+  "bugs": "https://github.com/LucasVbr/hono-renderers/issues",
   "author": "Lucàs Vabre <contact@lucasvbr.dev>",
   "dependencies": {
     "nunjucks": "^3.2.5"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.2.0",
-    "@types/bun": "^1.2.12",
     "@types/nunjucks": "^3.2.7",
-    "hono": "^4.7.8",
-    "prettier": "^3.5.3",
-    "typescript": "^5.8.3"
+    "hono": "^4.7.8"
   },
   "peerDependencies": {
     "hono": "^4.7.8"
