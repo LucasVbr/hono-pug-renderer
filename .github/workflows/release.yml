@@ -32,6 +32,7 @@ jobs:
       - run: bun test
 
       - uses: changesets/action@v1
+        id: changesets
         with:
           publish: npx changeset publish
           title: 'Version packages'
@@ -40,22 +41,23 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # changesets/action@v1 cannot read the output of @changesets/cli v3, so it
-      # never pushes the tag that `changeset publish` creates nor makes a release.
-      # Do it here: a tag on HEAD is the version this run published.
-      - name: Push the tag and create the GitHub release
+      # never creates the GitHub release: create it here. The step above only
+      # succeeds once this version is on npm, whether this run published it or
+      # it was already there, published by hand. In that second case,
+      # `changeset publish` creates no tag, so the version comes from package.json.
+      - name: Create the GitHub release
+        if: steps.changesets.outputs.hasChangesets == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for tag in $(git tag --points-at HEAD); do
-            if gh release view "$tag" > /dev/null 2>&1; then continue; fi
-            version="${tag#v}"
-            notes=""
-            if [ -f CHANGELOG.md ]; then
-              notes=$(awk -v v="$version" '$0 == "## " v { f = 1; next } f && /^## / { exit } f' CHANGELOG.md | sed '/./,$!d')
-            fi
-            notes="${notes:-Version $version.}
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          if gh release view "$tag" > /dev/null 2>&1; then exit 0; fi
+          notes=""
+          if [ -f CHANGELOG.md ]; then
+            notes=$(awk -v v="$version" '$0 == "## " v { f = 1; next } f && /^## / { exit } f' CHANGELOG.md | sed '/./,$!d')
+          fi
+          notes="${notes:-Version $version.}
 
           📦 https://www.npmjs.com/package/@lucasvbr/hono-eta/v/$version"
-            git push origin "refs/tags/$tag"
-            gh release create "$tag" --title "$tag" --notes "$notes"
-          done
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes "$notes"
