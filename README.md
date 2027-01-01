@@ -76,6 +76,10 @@ app.use('*', pugRenderer('./views', {cache: true}));
 | `cache`   | `true` when `NODE_ENV` is `production`       | Keep compiled templates in memory                                 |
 | `basedir` | the views directory                          | Root of absolute includes, such as `include /partials/header`     |
 
+# See also
+
+[`@lucasvbr/hono-ejs`](https://github.com/LucasVbr/hono-ejs) and [`@lucasvbr/hono-eta`](https://github.com/LucasVbr/hono-eta) do the same for EJS and Eta.
+
 # Development
 
 ```bash
