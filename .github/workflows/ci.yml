@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         # Each package exports <package>Renderer.
-        package: [edge, ejs, eta, handlebars, liquid, mustache, nunjucks, pug, twig]
+        package: [edge, ejs, eta, handlebars, liquid, mustache, nunjucks, pug, twig, vento]
 
     defaults:
       run:

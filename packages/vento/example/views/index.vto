@@ -1,0 +1,10 @@
+{{ layout "layout.vto" }}
+<h1>{{ title }}</h1>
+<ul>
+  {{ for fruit of fruits }}
+    <li>
+      <a href="/fruits/{{ fruit.slug }}">{{ fruit.name }}</a>
+    </li>
+  {{ /for }}
+</ul>
+{{ /layout }}

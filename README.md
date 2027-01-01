@@ -26,6 +26,7 @@ Each engine has its own package, which only installs that engine. Every package 
 | [Nunjucks](https://mozilla.github.io/nunjucks) | [`@lucasvbr/hono-nunjucks`](https://www.npmjs.com/package/@lucasvbr/hono-nunjucks) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-nunjucks)](https://www.npmjs.com/package/@lucasvbr/hono-nunjucks) | [`packages/nunjucks`](packages/nunjucks) |
 | [Pug](https://pugjs.org) | [`@lucasvbr/hono-pug`](https://www.npmjs.com/package/@lucasvbr/hono-pug) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-pug)](https://www.npmjs.com/package/@lucasvbr/hono-pug) | [`packages/pug`](packages/pug) |
 | [Twig](https://twig.symfony.com) | [`@lucasvbr/hono-twig`](https://www.npmjs.com/package/@lucasvbr/hono-twig) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-twig)](https://www.npmjs.com/package/@lucasvbr/hono-twig) | [`packages/twig`](packages/twig) |
+| [Vento](https://vento.js.org) | [`@lucasvbr/hono-vento`](https://www.npmjs.com/package/@lucasvbr/hono-vento) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-vento)](https://www.npmjs.com/package/@lucasvbr/hono-vento) | [`packages/vento`](packages/vento) |
 
 This repository used to be `hono-pug`. The packages keep their names and their API; each one was developed in its own repository before, whose history is kept in its folder.
 
