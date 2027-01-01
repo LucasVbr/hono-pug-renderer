@@ -2,14 +2,30 @@
 
 Template engine renderers for [Hono](https://hono.dev): keep your templates in a folder and render them with `c.render()`.
 
-Each engine has its own package, which only installs that engine:
+```js
+import {Hono} from 'hono';
+import {pugRenderer} from '@lucasvbr/hono-pug';
 
-| Package | Engine | npm |
-|---|---|---|
-| [`@lucasvbr/hono-pug`](packages/pug) | [Pug](https://pugjs.org) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-pug)](https://www.npmjs.com/package/@lucasvbr/hono-pug) |
-| [`@lucasvbr/hono-ejs`](packages/ejs) | [EJS](https://ejs.co) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-ejs)](https://www.npmjs.com/package/@lucasvbr/hono-ejs) |
+const app = new Hono();
+app.use(pugRenderer('./views'));
+app.get('/', (c) => c.render('index', {title: 'Home'}));
+```
 
-This repository used to be `hono-pug`. The packages keep their names and their API.
+## Packages
+
+Each engine has its own package, which only installs that engine. Every package exports `<engine>Renderer(viewPath, {cache, basedir})`.
+
+| Engine | Package | npm | Folder |
+|---|---|---|---|
+| [EJS](https://ejs.co) | [`@lucasvbr/hono-ejs`](https://www.npmjs.com/package/@lucasvbr/hono-ejs) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-ejs)](https://www.npmjs.com/package/@lucasvbr/hono-ejs) | [`packages/ejs`](packages/ejs) |
+| [Eta](https://eta.js.org) | [`@lucasvbr/hono-eta`](https://www.npmjs.com/package/@lucasvbr/hono-eta) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-eta)](https://www.npmjs.com/package/@lucasvbr/hono-eta) | [`packages/eta`](packages/eta) |
+| [Handlebars](https://handlebarsjs.com) | [`@lucasvbr/hono-handlebars`](https://www.npmjs.com/package/@lucasvbr/hono-handlebars) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-handlebars)](https://www.npmjs.com/package/@lucasvbr/hono-handlebars) | [`packages/handlebars`](packages/handlebars) |
+| [Liquid](https://liquidjs.com) | [`@lucasvbr/hono-liquid`](https://www.npmjs.com/package/@lucasvbr/hono-liquid) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-liquid)](https://www.npmjs.com/package/@lucasvbr/hono-liquid) | [`packages/liquid`](packages/liquid) |
+| [Mustache](https://mustache.github.io) | [`@lucasvbr/hono-mustache`](https://www.npmjs.com/package/@lucasvbr/hono-mustache) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-mustache)](https://www.npmjs.com/package/@lucasvbr/hono-mustache) | [`packages/mustache`](packages/mustache) |
+| [Nunjucks](https://mozilla.github.io/nunjucks) | [`@lucasvbr/hono-nunjucks`](https://www.npmjs.com/package/@lucasvbr/hono-nunjucks) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-nunjucks)](https://www.npmjs.com/package/@lucasvbr/hono-nunjucks) | [`packages/nunjucks`](packages/nunjucks) |
+| [Pug](https://pugjs.org) | [`@lucasvbr/hono-pug`](https://www.npmjs.com/package/@lucasvbr/hono-pug) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-pug)](https://www.npmjs.com/package/@lucasvbr/hono-pug) | [`packages/pug`](packages/pug) |
+
+This repository used to be `hono-pug`. The packages keep their names and their API; each one was developed in its own repository before, whose history is kept in its folder.
 
 ## Development
 
@@ -24,13 +40,17 @@ bun run build       # every package
 cd packages/pug && bun run example   # a small site at http://localhost:3000
 ```
 
+What every package shares lives at the root: the workflows, `.changeset`, `bun.lock`, the TypeScript options (`tsconfig.base.json`), the build script (`scripts/build.ts`) and the license, which the build copies into each package so that npm ships it. Each package keeps its own source, tests, example, README and CHANGELOG.
+
+To add an engine, create `packages/<engine>` like the others, export `<engine>Renderer` from `src/index.ts`, and add it to the matrix of `.github/workflows/ci.yml` and to the table above.
+
 The repository follows git-flow:
 
 - `develop` is the default branch. Work happens on `feature/<name>` branches cut from `develop`, merged back through a PR.
 - `main` only receives releases.
 - A release goes through a `release/<version>` branch cut from `develop`, merged into `main`, then back into `develop`.
 - An urgent fix goes through a `hotfix/<name>` branch cut from `main`, merged into `main`, then into `develop`.
-- PRs are merged with a merge commit, never squashed: the history of `packages/ejs`, imported from [hono-ejs](https://github.com/LucasVbr/hono-ejs), would be lost.
+- PRs are merged with a merge commit, never squashed: the history of the packages imported from their own repositories would be lost.
 
 Versions and publishing are handled by [Changesets](https://github.com/changesets/changesets), for each package on its own:
 

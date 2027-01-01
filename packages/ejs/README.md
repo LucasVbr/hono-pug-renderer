@@ -48,6 +48,8 @@ export default app;
 - `<%= %>` escapes HTML and `<%- %>` does not: only use `<%- %>` with content you trust.
 - EJS throws an error when a variable is missing. Use `locals.title` instead of `title` for an optional one.
 - EJS has no layouts: render a layout that includes the page, as above. The included page sees the same variables as the layout.
+- Includes must stay in the views folder or in `basedir`: an include that leaves them, such as `include('../secret')`, throws an error.
+- Errors name the file and the line, including in includes.
 
 The [example](example) folder is a complete site built this way: `bun run example`.
 
@@ -70,7 +72,7 @@ It works on Node.js and Bun. It does not work on Cloudflare Workers: templates a
 
 ## See also
 
-[`@lucasvbr/hono-pug`](https://github.com/LucasVbr/hono-renderers/tree/main/packages/pug) does the same for Pug. Every renderer lives in [hono-renderers](https://github.com/LucasVbr/hono-renderers).
+The same renderer exists for other engines, each in its own package: see [hono-renderers](https://github.com/LucasVbr/hono-renderers#packages).
 
 ## Development
 

@@ -46,6 +46,7 @@ block content
 - `=` and `#{}` escape HTML and `!=` and `!{}` do not: only use `!=` and `!{}` with content you trust.
 - A missing variable renders as nothing: Pug does not throw an error.
 - Pug has layouts: a page `extends` the layout and fills its `block`, as above. The layout sees the same variables as the page.
+- Errors name the file and the line, including in includes and layouts.
 
 The [example](example) folder is a complete site built this way: `bun run example`.
 
@@ -68,7 +69,7 @@ It works on Node.js and Bun. It does not work on Cloudflare Workers: templates a
 
 ## See also
 
-[`@lucasvbr/hono-ejs`](https://github.com/LucasVbr/hono-renderers/tree/main/packages/ejs) does the same for EJS. Every renderer lives in [hono-renderers](https://github.com/LucasVbr/hono-renderers).
+The same renderer exists for other engines, each in its own package: see [hono-renderers](https://github.com/LucasVbr/hono-renderers#packages).
 
 ## Development
 
