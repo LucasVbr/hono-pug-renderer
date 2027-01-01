@@ -134,7 +134,7 @@
     },
     "packages/vento": {
       "name": "@lucasvbr/hono-vento",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "ventojs": "^2.4.2",
       },
