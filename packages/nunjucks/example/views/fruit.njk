@@ -1,0 +1,9 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<h1>{{ fruit.name }}</h1>
+<p>The {{ fruit.name | lower }} is {{ fruit.color }}.</p>
+<p>
+  <a href="/">Back to the list</a>
+</p>
+{% endblock %}
