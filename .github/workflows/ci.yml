@@ -22,11 +22,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - package: pug
-            renderer: pugRenderer
-          - package: ejs
-            renderer: ejsRenderer
+        # Each package exports <package>Renderer.
+        package: [ejs, eta, handlebars, liquid, mustache, nunjucks, pug]
 
     defaults:
       run:
@@ -40,16 +37,19 @@ jobs:
           node-version: 24
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
+      - name: Typecheck the shared scripts
+        run: bunx tsc -p ../..
       - run: bun test
       - run: bun run build
 
       - name: Try the package in Node, as a user would install it
         env:
           PACKAGE: '@lucasvbr/hono-${{ matrix.package }}'
-          RENDERER: ${{ matrix.renderer }}
+          RENDERER: ${{ matrix.package }}Renderer
         run: |
           npm pack --ignore-scripts
           package="$PWD/$(ls lucasvbr-hono-${{ matrix.package }}-*.tgz)"
+          tar -tzf "$package" | grep -qx package/LICENSE || { echo "::error::LICENSE is missing from the package"; exit 1; }
           views="$PWD/test/views"
           cd "$(mktemp -d)"
           npm init -y > /dev/null
