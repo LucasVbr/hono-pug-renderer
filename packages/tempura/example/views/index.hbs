@@ -1,0 +1,10 @@
+{{#partials/top title=title}}
+<h1>{{ title }}</h1>
+<ul>
+  {{#each fruits as fruit}}
+  <li>
+    <a href="/fruits/{{ fruit.slug }}">{{ fruit.name }}</a>
+  </li>
+  {{/each}}
+</ul>
+{{#partials/bottom}}

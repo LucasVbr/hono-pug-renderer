@@ -1,0 +1,1 @@
+Before <script>alert(1)</script> after

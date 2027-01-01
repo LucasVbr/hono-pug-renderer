@@ -1,0 +1,5 @@
+<mjml>
+  <mj-body>
+    <mj-include path="partials/header.mjml" />
+  </mj-body>
+</mjml>
