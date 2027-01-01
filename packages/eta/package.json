@@ -1,0 +1,53 @@
+{
+  "name": "@lucasvbr/hono-eta",
+  "type": "module",
+  "version": "0.1.0",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "description": "Eta renderer middleware for Hono",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "bun run ../../scripts/build.ts",
+    "typecheck": "tsc",
+    "test": "bun test",
+    "example": "bun run example/index.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "hono",
+    "eta",
+    "renderer",
+    "middleware"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/LucasVbr/hono-renderers/tree/main/packages/eta#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LucasVbr/hono-renderers.git",
+    "directory": "packages/eta"
+  },
+  "bugs": "https://github.com/LucasVbr/hono-renderers/issues",
+  "author": "Lucàs Vabre <contact@lucasvbr.dev>",
+  "dependencies": {
+    "eta": "^4.6.2"
+  },
+  "devDependencies": {
+    "hono": "^4.7.8"
+  },
+  "peerDependencies": {
+    "hono": "^4.7.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
