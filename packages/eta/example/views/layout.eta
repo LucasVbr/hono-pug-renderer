@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title><%= it.title %> · hono-eta example</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 40rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/">hono-eta example</a>
+    </header>
+    <main>
+      <%~ it.body %>
+    </main>
+    <footer>
+      <p>Rendered with Eta by hono-eta.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+doctype html
+html(lang='en')
+  head
+    meta(charset='utf-8')
+    title #{title} · hono-pug example
+    style.
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 40rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+  body
+    header
+      a(href='/') hono-pug example
+    main
+      block content
+    footer
+      p Rendered with Pug by hono-pug.

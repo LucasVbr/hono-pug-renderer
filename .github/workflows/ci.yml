@@ -5,16 +5,29 @@ on:
   push:
     branches:
       - main
+      - develop
   pull_request:
     branches:
       - main
+      - develop
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  package:
+    name: ${{ matrix.package }}
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each package exports <package>Renderer.
+        package: [ejs, eta, handlebars, liquid, mustache, nunjucks, pug]
+
+    defaults:
+      run:
+        working-directory: packages/${{ matrix.package }}
 
     steps:
       - uses: actions/checkout@v6
@@ -24,43 +37,58 @@ jobs:
           node-version: 24
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
+      - name: Typecheck the shared scripts
+        run: bunx tsc -p ../..
       - run: bun test
       - run: bun run build
 
       - name: Try the package in Node, as a user would install it
+        env:
+          PACKAGE: '@lucasvbr/hono-${{ matrix.package }}'
+          RENDERER: ${{ matrix.package }}Renderer
         run: |
           npm pack --ignore-scripts
-          package="$PWD/$(ls lucasvbr-hono-pug-*.tgz)"
+          package="$PWD/$(ls lucasvbr-hono-${{ matrix.package }}-*.tgz)"
+          tar -tzf "$package" | grep -qx package/LICENSE || { echo "::error::LICENSE is missing from the package"; exit 1; }
           views="$PWD/test/views"
           cd "$(mktemp -d)"
           npm init -y > /dev/null
           npm install "$package" hono typescript@5 @types/node
 
-          cat > esm.mjs <<'JS'
+          cat > esm.mjs <<JS
           import {Hono} from 'hono';
-          import {pugRenderer} from '@lucasvbr/hono-pug';
+          import {$RENDERER} from '$PACKAGE';
           const app = new Hono();
-          app.use(pugRenderer(process.argv[2]));
+          app.use($RENDERER(process.argv[2]));
           app.get('/', (c) => c.render('index', {title: 'esm'}));
           if (!(await (await app.request('/')).text()).includes('esm')) process.exit(1);
           JS
           node esm.mjs "$views"
 
-          cat > cjs.cjs <<'JS'
+          cat > cjs.cjs <<JS
           const {Hono} = require('hono');
-          const {pugRenderer} = require('@lucasvbr/hono-pug');
+          const {$RENDERER} = require('$PACKAGE');
           const app = new Hono();
-          app.use(pugRenderer(process.argv[2]));
+          app.use($RENDERER(process.argv[2]));
           app.get('/', (c) => c.render('index', {title: 'cjs'}));
           app.request('/').then((r) => r.text()).then((t) => process.exit(t.includes('cjs') ? 0 : 1));
           JS
           node cjs.cjs "$views"
 
-          cat > types.ts <<'TS'
+          cat > types.ts <<TS
           import {Hono} from 'hono';
-          import {pugRenderer} from '@lucasvbr/hono-pug';
+          import {$RENDERER} from '$PACKAGE';
           const app = new Hono();
-          app.use(pugRenderer('views', {cache: true}));
+          app.use($RENDERER('views', {cache: true}));
           app.get('/', (c) => c.render('index', {title: 'types'}));
           TS
           npx tsc --noEmit --strict --skipLibCheck --module esnext --moduleResolution bundler --target es2022 types.ts
+
+  # The git-flow ruleset requires a check named "test": this job passes only
+  # when every package does, so the ruleset does not change with the packages.
+  test:
+    if: always()
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.package.result }}" = success

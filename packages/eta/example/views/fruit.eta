@@ -1,0 +1,6 @@
+<% layout('/layout') %>
+<h1><%= it.fruit.name %></h1>
+<p>The <%= it.fruit.name.toLowerCase() %> is <%= it.fruit.color %>.</p>
+<p>
+  <a href="/">Back to the list</a>
+</p>
