@@ -1,0 +1,10 @@
+@layout({ title })
+  <h1>{{ title }}</h1>
+  <ul>
+    @each(fruit in fruits)
+      <li>
+        <a href="/fruits/{{ fruit.slug }}">{{ fruit.name }}</a>
+      </li>
+    @end
+  </ul>
+@end
