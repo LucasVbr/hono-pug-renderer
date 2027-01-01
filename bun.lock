@@ -132,6 +132,19 @@
         "hono": "^4.7.8",
       },
     },
+    "packages/vento": {
+      "name": "@lucasvbr/hono-vento",
+      "version": "0.0.0",
+      "dependencies": {
+        "ventojs": "^2.4.2",
+      },
+      "devDependencies": {
+        "hono": "^4.7.8",
+      },
+      "peerDependencies": {
+        "hono": "^4.7.8",
+      },
+    },
   },
   "packages": {
     "@babel/helper-string-parser": ["@babel/helper-string-parser@7.29.20", "", {}, "sha512-sPRQqeKNPZPktD7DhGmytVyH0Ay2SSAMww5db18ElaHSYjeQAJU6sDteBQSNRK9lJyOMPReVD5AzsFDAE2vhew=="],
@@ -193,6 +206,8 @@
     "@lucasvbr/hono-pug": ["@lucasvbr/hono-pug@workspace:packages/pug"],
 
     "@lucasvbr/hono-twig": ["@lucasvbr/hono-twig@workspace:packages/twig"],
+
+    "@lucasvbr/hono-vento": ["@lucasvbr/hono-vento@workspace:packages/vento"],
 
     "@manypkg/find-root": ["@manypkg/find-root@3.1.0", "", { "dependencies": { "@manypkg/tools": "^2.1.0" } }, "sha512-BcSqCyKhBVZ5YkSzOiheMCV41kqAFptW6xGqYSTjkVTl9XQpr+pqHhwgGCOHQtjDCv7Is6EFyA14Sm5GVbVABA=="],
 
@@ -453,6 +468,8 @@
     "uglify-js": ["uglify-js@3.19.3", "", { "bin": { "uglifyjs": "bin/uglifyjs" } }, "sha512-v3Xu+yuwBXisp6QYTcH4UbH+xYJXqnq2m/LtQVWKWzYc1iehYnLixoQDN9FH6/j9/oybfd6W9Ghwkl8+UMKTKQ=="],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
+
+    "ventojs": ["ventojs@2.4.2", "", {}, "sha512-8s/OVgVTiw8njyJRd98qVVcLKmZ7VHLw8zeBDji8TiC6k+myEBHok2QvZcRnKEmlF6BbFlc2887XAWaBY5Ep7Q=="],
 
     "void-elements": ["void-elements@3.1.0", "", {}, "sha512-Dhxzh5HZuiHQhbvTW9AMetFfBHDMYpo23Uo9btPXgdYP+3T5S+p+jgNy7spra+veYhBP2dCSgxR/i2Y02h5/6w=="],
 
