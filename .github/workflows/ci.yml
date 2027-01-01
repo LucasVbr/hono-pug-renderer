@@ -23,7 +23,14 @@ jobs:
       fail-fast: false
       matrix:
         # Each package exports <package>Renderer.
-        package: [edge, ejs, eta, handlebars, liquid, mustache, nunjucks, pug, twig, vento]
+        package: [edge, ejs, eta, handlebars, liquid, markdown, mjml, mustache, nunjucks, pug, tempura, twig, vento]
+        # These take no variables without a layout or a template option: the
+        # trial renders them without any, and looks for this text of the file.
+        include:
+          - package: markdown
+            text: Hello
+          - package: mjml
+            text: Hello
 
     defaults:
       run:
@@ -46,6 +53,7 @@ jobs:
         env:
           PACKAGE: '@lucasvbr/hono-${{ matrix.package }}'
           RENDERER: ${{ matrix.package }}Renderer
+          TEXT: ${{ matrix.text }}
         run: |
           npm pack --ignore-scripts
           package="$PWD/$(ls lucasvbr-hono-${{ matrix.package }}-*.tgz)"
@@ -60,8 +68,8 @@ jobs:
           import {$RENDERER} from '$PACKAGE';
           const app = new Hono();
           app.use($RENDERER(process.argv[2]));
-          app.get('/', (c) => c.render('index', {title: 'esm'}));
-          if (!(await (await app.request('/')).text()).includes('esm')) process.exit(1);
+          app.get('/', (c) => c.render('index', process.env.TEXT ? {} : {title: 'esm'}));
+          if (!(await (await app.request('/')).text()).includes(process.env.TEXT || 'esm')) process.exit(1);
           JS
           node esm.mjs "$views"
 
@@ -70,8 +78,8 @@ jobs:
           const {$RENDERER} = require('$PACKAGE');
           const app = new Hono();
           app.use($RENDERER(process.argv[2]));
-          app.get('/', (c) => c.render('index', {title: 'cjs'}));
-          app.request('/').then((r) => r.text()).then((t) => process.exit(t.includes('cjs') ? 0 : 1));
+          app.get('/', (c) => c.render('index', process.env.TEXT ? {} : {title: 'cjs'}));
+          app.request('/').then((r) => r.text()).then((t) => process.exit(t.includes(process.env.TEXT || 'cjs') ? 0 : 1));
           JS
           node cjs.cjs "$views"
 
