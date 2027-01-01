@@ -1,0 +1,10 @@
+{{> partials/header}}
+<h1>{{title}}</h1>
+<ul>
+  {{#fruits}}
+    <li>
+      <a href="/fruits/{{slug}}">{{name}}</a>
+    </li>
+  {{/fruits}}
+</ul>
+{{> partials/footer}}
