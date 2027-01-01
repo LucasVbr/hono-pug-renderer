@@ -70,7 +70,7 @@ It works on Node.js and Bun. It does not work on Cloudflare Workers: templates a
 
 ## See also
 
-[`@lucasvbr/hono-pug`](https://github.com/LucasVbr/hono-pug) does the same for Pug.
+[`@lucasvbr/hono-pug`](https://github.com/LucasVbr/hono-renderers/tree/main/packages/pug) does the same for Pug. Every renderer lives in [hono-renderers](https://github.com/LucasVbr/hono-renderers).
 
 ## Development
 
@@ -81,19 +81,7 @@ bun test
 bun run example   # a small site at http://localhost:3000, from example/
 ```
 
-The repository follows git-flow:
-
-- `develop` is the default branch. Work happens on `feature/<name>` branches cut from `develop`, merged back through a PR.
-- `main` only receives releases.
-- A release goes through a `release/<version>` branch cut from `develop`, merged into `main`, then back into `develop`.
-- An urgent fix goes through a `hotfix/<name>` branch cut from `main`, merged into `main`, then into `develop`.
-
-Versions and publishing are handled by [Changesets](https://github.com/changesets/changesets):
-
-1. In your feature PR, run `bun run changeset` to describe the change and pick the version bump.
-2. When a release is merged into `main`, a bot opens a "Version packages" PR against `main`.
-3. GitHub does not run the CI on PRs opened by the bot: close and reopen that PR to trigger it.
-4. Merging the "Version packages" PR publishes the package to npm and creates the GitHub release. Then merge `main` back into `develop`.
+Run these commands from `packages/ejs`. Git-flow, versions and publishing are described in the [repository README](https://github.com/LucasVbr/hono-renderers#development).
 
 ## Author
 
