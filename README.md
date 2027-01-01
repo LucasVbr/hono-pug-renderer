@@ -17,6 +17,7 @@ Each engine has its own package, which only installs that engine. Every package 
 
 | Engine | Package | npm | Folder |
 |---|---|---|---|
+| [Edge](https://edgejs.dev) | [`@lucasvbr/hono-edge`](https://www.npmjs.com/package/@lucasvbr/hono-edge) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-edge)](https://www.npmjs.com/package/@lucasvbr/hono-edge) | [`packages/edge`](packages/edge) |
 | [EJS](https://ejs.co) | [`@lucasvbr/hono-ejs`](https://www.npmjs.com/package/@lucasvbr/hono-ejs) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-ejs)](https://www.npmjs.com/package/@lucasvbr/hono-ejs) | [`packages/ejs`](packages/ejs) |
 | [Eta](https://eta.js.org) | [`@lucasvbr/hono-eta`](https://www.npmjs.com/package/@lucasvbr/hono-eta) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-eta)](https://www.npmjs.com/package/@lucasvbr/hono-eta) | [`packages/eta`](packages/eta) |
 | [Handlebars](https://handlebarsjs.com) | [`@lucasvbr/hono-handlebars`](https://www.npmjs.com/package/@lucasvbr/hono-handlebars) | [![npm](https://img.shields.io/npm/v/@lucasvbr/hono-handlebars)](https://www.npmjs.com/package/@lucasvbr/hono-handlebars) | [`packages/handlebars`](packages/handlebars) |
