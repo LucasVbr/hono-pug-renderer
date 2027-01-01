@@ -1,5 +1,6 @@
 import type {MiddlewareHandler} from 'hono';
-import {compileFile, type compileTemplate} from 'pug';
+import {compile, type compileTemplate} from 'pug';
+import {readFileSync} from 'node:fs';
 import path from 'node:path';
 
 declare module 'hono' {
@@ -30,6 +31,18 @@ export interface PugRendererOptions {
   basedir?: string;
 }
 
+function read(template: string, filename: string): string {
+  try {
+    return readFileSync(filename, 'utf8');
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    const hint = template.endsWith('.pug') ? ': leave out the .pug extension' : '';
+    throw new Error(`Template "${template}" not found at ${filename}${hint}`, {
+      cause: error,
+    });
+  }
+}
+
 /**
  * Middleware to render Pug templates with `c.render()`.
  *
@@ -46,18 +59,19 @@ export function pugRenderer(
   const compiled = new Map<string, compileTemplate>();
 
   function load(template: string): compileTemplate {
-    const filePath = path.resolve(root, `${template}.pug`);
+    const filename = path.resolve(root, `${template}.pug`);
 
-    if (!filePath.startsWith(root.endsWith(path.sep) ? root : root + path.sep)) {
+    if (!filename.startsWith(root.endsWith(path.sep) ? root : root + path.sep)) {
       throw new Error(`Template "${template}" is outside the views directory`);
     }
 
-    const cached = compiled.get(filePath);
+    const cached = compiled.get(filename);
     if (cached) return cached;
 
     // Locals are never passed here: Pug would read them as compiler options.
-    const render = compileFile(filePath, {basedir});
-    if (useCache) compiled.set(filePath, render);
+    // Pug reads the included templates while compiling: they are cached with it.
+    const render = compile(read(template, filename), {filename, basedir});
+    if (useCache) compiled.set(filename, render);
     return render;
   }
 

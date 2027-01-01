@@ -42,6 +42,11 @@ describe('render', () => {
     expect(await (await render('include')).text()).toBe('<header>Hi</header>');
   });
 
+  test('renders a template from a subfolder, with includes relative to it', async () => {
+    const res = await render('users/show', {name: 'Ada'});
+    expect(await res.text()).toBe('<p>Ada</p><b>badge</b>');
+  });
+
   test('refuses a template outside the views directory', async () => {
     const res = await render('../outside');
     expect(res.status).toBe(500);
@@ -49,7 +54,17 @@ describe('render', () => {
   });
 
   test('fails when the template does not exist', async () => {
-    expect((await render('missing')).status).toBe(500);
+    const res = await render('missing');
+    expect(res.status).toBe(500);
+    expect(await res.text()).toBe(
+        `Template "missing" not found at ${path.join(views, 'missing.pug')}`,
+    );
+  });
+
+  test('explains that the template name has no extension', async () => {
+    const res = await render('index.pug');
+    expect(res.status).toBe(500);
+    expect(await res.text()).toEndWith('leave out the .pug extension');
   });
 });
 
@@ -66,17 +81,18 @@ describe('cache', () => {
     app.use('*', pugRenderer(dir, options));
     app.get('/', (c) => c.render('page'));
 
-    await writeFile(path.join(dir, 'page.pug'), 'p before');
+    await writeFile(path.join(dir, 'page.pug'), 'p\n  include part');
+    await writeFile(path.join(dir, 'part.pug'), '| before');
     await app.request('/');
-    await writeFile(path.join(dir, 'page.pug'), 'p after');
+    await writeFile(path.join(dir, 'part.pug'), '| after');
     return (await app.request('/')).text();
   }
 
-  test('keeps the compiled template when enabled', async () => {
+  test('keeps compiled templates and their includes when enabled', async () => {
     expect(await renderTwice({cache: true})).toBe('<p>before</p>');
   });
 
-  test('reads the template again when disabled', async () => {
+  test('reads templates and their includes again when disabled', async () => {
     expect(await renderTwice({cache: false})).toBe('<p>after</p>');
   });
 });
