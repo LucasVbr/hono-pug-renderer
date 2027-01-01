@@ -1,0 +1,19 @@
+{
+  "name": "hono-renderers",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "bun run --filter '*' test",
+    "build": "bun run --filter '*' build",
+    "changeset": "changeset",
+    "version": "changeset version && bun install"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "prettier": "^3.5.3"
+  }
+}
