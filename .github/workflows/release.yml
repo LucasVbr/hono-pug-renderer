@@ -1,7 +1,8 @@
 name: Release
 
 # On every push to main, Changesets opens (or updates) a "Version packages" PR.
-# Merging that PR publishes the package to npm.
+# Merging that PR publishes the new version of every package that changed to
+# npm, and creates one GitHub release per package.
 # npm trusts this file by its name: update npmjs.com if you rename it.
 on:
   push:
@@ -29,11 +30,14 @@ jobs:
 
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
-      - run: bun test
+      - run: bun run test
 
+      # `bun run version` runs `changeset version`, then `bun install`: bun.lock
+      # holds the version of every package, and the install above is frozen.
       - uses: changesets/action@v1
         id: changesets
         with:
+          version: bun run version
           publish: npx changeset publish
           title: 'Version packages'
           commit: 'chore: version packages'
@@ -41,23 +45,32 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # changesets/action@v1 cannot read the output of @changesets/cli v3, so it
-      # never creates the GitHub release: create it here. The step above only
-      # succeeds once this version is on npm, whether this run published it or
+      # never creates the GitHub releases: create them here. The step above only
+      # succeeds once every version is on npm, whether this run published it or
       # it was already there, published by hand. In that second case,
-      # `changeset publish` creates no tag, so the version comes from package.json.
-      - name: Create the GitHub release
+      # `changeset publish` creates no tag, so the versions come from the
+      # package.json files. A package that did not change already has its
+      # release, and is skipped.
+      - name: Create the GitHub releases
         if: steps.changesets.outputs.hasChangesets == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          version=$(node -p "require('./package.json').version")
-          tag="v$version"
-          if gh release view "$tag" > /dev/null 2>&1; then exit 0; fi
-          notes=""
-          if [ -f CHANGELOG.md ]; then
-            notes=$(awk -v v="$version" '$0 == "## " v { f = 1; next } f && /^## / { exit } f' CHANGELOG.md | sed '/./,$!d')
-          fi
-          notes="${notes:-Version $version.}
+          for dir in packages/*/; do
+            name=$(node -p "require('./${dir}package.json').name")
+            version=$(node -p "require('./${dir}package.json').version")
+            tag="$name@$version"
+            if gh release view "$tag" > /dev/null 2>&1; then continue; fi
+            if ! npm view "$tag" version > /dev/null 2>&1; then
+              echo "::warning::$tag is not on npm: no release"
+              continue
+            fi
+            notes=""
+            if [ -f "${dir}CHANGELOG.md" ]; then
+              notes=$(awk -v v="$version" '$0 == "## " v { f = 1; next } f && /^## / { exit } f' "${dir}CHANGELOG.md" | sed '/./,$!d')
+            fi
+            notes="${notes:-Version $version.}
 
-          📦 https://www.npmjs.com/package/@lucasvbr/hono-pug/v/$version"
-          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes "$notes"
+          📦 https://www.npmjs.com/package/$name/v/$version"
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes "$notes"
+          done
