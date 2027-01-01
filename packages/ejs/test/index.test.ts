@@ -60,6 +60,32 @@ describe('render', () => {
     expect(await res.text()).toContain('outside the views directory');
   });
 
+  test('refuses an include outside the views directory and basedir', async () => {
+    for (const template of ['leak', 'leak-absolute']) {
+      const res = await render(template);
+      expect(res.status).toBe(500);
+      expect(await res.text()).toContain(
+          `Include "${template === 'leak' ? '' : '/'}../views-private/secret" is outside ${views}`,
+      );
+    }
+  });
+
+  test('accepts includes from the views directory and from basedir', async () => {
+    const app = new Hono();
+    app.use(ejsRenderer(views, {basedir: path.join(views, 'partials')}));
+    app.get('/relative', (c) => c.render('users/show', {name: 'Ada'}));
+    app.get('/absolute', (c) => c.render('include-header'));
+
+    expect(await (await app.request('/relative')).text()).toBe('<p>Ada</p><b>badge</b>');
+    expect(await (await app.request('/absolute')).text()).toBe('<header>Hi</header>');
+  });
+
+  test('names the include that cannot be found', async () => {
+    const res = await render('missing-include');
+    expect(res.status).toBe(500);
+    expect(await res.text()).toContain('Could not find the include file "nothere"');
+  });
+
   test('fails when the template does not exist', async () => {
     const res = await render('missing');
     expect(res.status).toBe(500);

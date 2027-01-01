@@ -31,6 +31,10 @@ export interface EjsRendererOptions {
   basedir?: string;
 }
 
+function inside(dir: string, file: string): boolean {
+  return file.startsWith(dir.endsWith(path.sep) ? dir : dir + path.sep);
+}
+
 function read(template: string, filename: string): string {
   try {
     return readFileSync(filename, 'utf8');
@@ -58,10 +62,23 @@ export function ejsRenderer(
   const useCache = options.cache ?? process.env.NODE_ENV === 'production';
   const compiled = new Map<string, TemplateFunction>();
 
+  // EJS follows `..` in an include, and an include can be built from a
+  // variable, such as include(`/pages/${page}`): keep includes inside the
+  // views directory or basedir.
+  function includer(name: string, filename: string | undefined) {
+    // EJS only reports a missing relative include when there is no includer.
+    if (!filename) throw new Error(`Could not find the include file "${name}"`);
+    if (!inside(root, filename) && !inside(basedir, filename)) {
+      const allowed = basedir === root ? root : `${root} and ${basedir}`;
+      throw new Error(`Include "${name}" is outside ${allowed}`);
+    }
+    return {filename};
+  }
+
   function load(template: string): TemplateFunction {
     const filename = path.resolve(root, `${template}.ejs`);
 
-    if (!filename.startsWith(root.endsWith(path.sep) ? root : root + path.sep)) {
+    if (!inside(root, filename)) {
       throw new Error(`Template "${template}" is outside the views directory`);
     }
 
@@ -74,6 +91,7 @@ export function ejsRenderer(
       filename,
       root: basedir,
       cache: useCache,
+      includer,
     });
     if (useCache) compiled.set(filename, render);
     return render;
