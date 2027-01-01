@@ -13,7 +13,7 @@
     },
     "packages/ejs": {
       "name": "@lucasvbr/hono-ejs",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "ejs": "^7.0.2",
       },
@@ -27,7 +27,7 @@
     },
     "packages/eta": {
       "name": "@lucasvbr/hono-eta",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "eta": "^4.6.2",
       },
@@ -40,7 +40,7 @@
     },
     "packages/handlebars": {
       "name": "@lucasvbr/hono-handlebars",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "handlebars": "^4.7.10",
       },
@@ -53,7 +53,7 @@
     },
     "packages/liquid": {
       "name": "@lucasvbr/hono-liquid",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "liquidjs": "^10.31.2",
       },
@@ -66,7 +66,7 @@
     },
     "packages/mustache": {
       "name": "@lucasvbr/hono-mustache",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "mustache": "^4.2.0",
       },
@@ -80,7 +80,7 @@
     },
     "packages/nunjucks": {
       "name": "@lucasvbr/hono-nunjucks",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "nunjucks": "^3.2.5",
       },
@@ -94,7 +94,7 @@
     },
     "packages/pug": {
       "name": "@lucasvbr/hono-pug",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "dependencies": {
         "pug": "^3.0.3",
       },
