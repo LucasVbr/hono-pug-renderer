@@ -1,0 +1,5 @@
+<mjml>
+  <mj-body>
+    <mj-include path="partials/broken.mjml" />
+  </mj-body>
+</mjml>

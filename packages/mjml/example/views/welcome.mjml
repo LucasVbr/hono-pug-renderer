@@ -1,0 +1,18 @@
+<mjml>
+  <mj-head>
+    <mj-title>Welcome, {{ name }}</mj-title>
+    <mj-attributes>
+      <mj-all font-family="system-ui, sans-serif" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f4f4f5">
+    <mj-section background-color="#ffffff">
+      <mj-column>
+        <mj-text font-size="24px">Welcome, {{ name }}!</mj-text>
+        <mj-text>Thanks for signing up. This email is written in MJML and rendered by hono-mjml.</mj-text>
+        <mj-button href="https://hono.dev">Get started</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-include path="partials/footer.mjml" />
+  </mj-body>
+</mjml>

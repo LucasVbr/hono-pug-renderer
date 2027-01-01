@@ -1,0 +1,56 @@
+{
+  "name": "@lucasvbr/hono-mjml",
+  "type": "module",
+  "version": "0.1.0",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "description": "MJML renderer middleware for Hono",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "bun run ../../scripts/build.ts",
+    "typecheck": "tsc",
+    "test": "bun test",
+    "example": "bun run example/index.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "hono",
+    "mjml",
+    "email",
+    "renderer",
+    "middleware"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/LucasVbr/hono-renderers/tree/main/packages/mjml#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LucasVbr/hono-renderers.git",
+    "directory": "packages/mjml"
+  },
+  "bugs": "https://github.com/LucasVbr/hono-renderers/issues",
+  "author": "Lucàs Vabre <contact@lucasvbr.dev>",
+  "dependencies": {
+    "mjml": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/mjml": "^5.4.2",
+    "hono": "^4.7.8",
+    "tempura": "^1.0.1"
+  },
+  "peerDependencies": {
+    "hono": "^4.7.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
