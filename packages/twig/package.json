@@ -1,0 +1,53 @@
+{
+  "name": "@lucasvbr/hono-twig",
+  "type": "module",
+  "version": "0.0.0",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "description": "Twig renderer middleware for Hono",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "bun run ../../scripts/build.ts",
+    "typecheck": "tsc",
+    "test": "bun test",
+    "example": "bun run example/index.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "hono",
+    "twig",
+    "renderer",
+    "middleware"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/LucasVbr/hono-renderers/tree/main/packages/twig#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LucasVbr/hono-renderers.git",
+    "directory": "packages/twig"
+  },
+  "bugs": "https://github.com/LucasVbr/hono-renderers/issues",
+  "author": "Lucàs Vabre <contact@lucasvbr.dev>",
+  "dependencies": {
+    "twing": "^7.3.1"
+  },
+  "devDependencies": {
+    "hono": "^4.7.8"
+  },
+  "peerDependencies": {
+    "hono": "^4.7.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

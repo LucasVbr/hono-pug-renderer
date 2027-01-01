@@ -61,6 +61,13 @@ jobs:
             version=$(node -p "require('./${dir}package.json').version")
             tag="$name@$version"
             if gh release view "$tag" > /dev/null 2>&1; then continue; fi
+            # npm takes a few minutes to show a version it has just
+            # published: wait up to 5 minutes before giving up.
+            for attempt in $(seq 10); do
+              npm view "$tag" version > /dev/null 2>&1 && break
+              [ "$attempt" = 10 ] && break
+              sleep 30
+            done
             if ! npm view "$tag" version > /dev/null 2>&1; then
               echo "::warning::$tag is not on npm: no release"
               continue
